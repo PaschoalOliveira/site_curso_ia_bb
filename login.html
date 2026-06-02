@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acesso - Laboratório de IA BB</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Acesse a área restrita do Laboratório de IA para Gestores do Banco do Brasil.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo-wrapper" id="nav-logo">
+        <div class="logo-symbol"></div>
+        <div class="logo-text">
+          LABORATÓRIO DE IA
+          <span>Gestores BB</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <!-- Login Area -->
+  <main class="login-wrapper" id="main-content">
+    <div class="container flex-center">
+      <div class="login-card card">
+        <div class="login-header">
+          <h2>Acessar Laboratório</h2>
+          <p>Utilize suas credenciais didáticas para prosseguir</p>
+        </div>
+
+        <!-- Alert Placeholder -->
+        <div id="login-alert" class="alert alert-danger" style="display: none;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="alert-message">Credenciais incorretas.</span>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="username" class="form-label">Usuário</label>
+            <input type="text" id="username" class="form-control" placeholder="Ex: gerente" autocomplete="off" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="password" class="form-label">Senha</label>
+            <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="btn-login">
+            Entrar no Ambiente
+          </button>
+        </form>
+
+        <!-- Didactic Help Box -->
+        <div class="alert alert-info" style="margin-top: 24px; margin-bottom: 0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <h5 style="font-weight: 700; margin-bottom: 4px;">Acesso Didático (Sala de Aula):</h5>
+            <p style="font-size: 0.85rem; line-height: 1.3;">
+              <strong>Usuário:</strong> <code>gerente</code><br>
+              <strong>Senha:</strong> <code>bbia2026</code>
+            </p>
+          </div>
+        </div>
+
+        <div class="login-footer-info">
+          <a href="index.html" class="btn btn-outline" style="width: 100%; margin-top: 16px; padding: 8px 16px; font-size: 0.85rem;" id="btn-back">
+            Voltar ao Início
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer-section">
+    <div class="container">
+      <p>&copy; 2026 Banco do Brasil - Programa de Capacitação em Inteligência Artificial.</p>
+      <p class="footer-disclaimer">
+        <strong>Aviso Didático:</strong> Este site e seus arquivos de dados são totalmente fictícios e foram construídos exclusivamente para fins educacionais em sala de aula. Não são coletadas credenciais reais e nenhum dado apresentado possui correspondência com a realidade operacional da instituição.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Laboratório de IA BB</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Painel de controle do Laboratório de IA para Gestores do Banco do Brasil. Baixe a base simulada e confira as atividades.">
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Proteção instantânea contra acesso não autenticado (evita flash de conteúdo protegido) -->
+  <script>
+    if (localStorage.getItem('bb_ia_logged_in') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="dashboard.html" class="logo-wrapper" id="nav-logo">
+        <div class="logo-symbol"></div>
+        <div class="logo-text">
+          LABORATÓRIO DE IA
+          <span>Gestores BB</span>
+        </div>
+      </a>
+      <div class="nav-user">
+        <span class="user-badge" id="user-display">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Olá, Gerente
+        </span>
+        <button id="btn-logout" class="btn btn-danger" style="padding: 8px 16px; font-size: 0.85rem;">
+          Sair
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Main Content -->
+  <main class="dashboard-main" id="main-content">
+    <div class="container">
+      
+      <!-- Welcome Header -->
+      <div class="dashboard-header">
+        <h1 class="dashboard-title" id="welcome-title">Laboratório de Análise com IA</h1>
+        <p class="dashboard-subtitle">Abaixo você encontrará as instruções da atividade prática e os links para baixar a base de dados simulada.</p>
+      </div>
+
+      <!-- Warning Alert -->
+      <div class="alert alert-warning" id="disclaimer-alert">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div>
+          <h5 style="font-weight: 700; margin-bottom: 2px;">Atenção: Base de Dados Didática</h5>
+          <p style="font-size: 0.85rem; line-height: 1.4;">
+            As planilhas disponibilizadas neste ambiente contêm **dados 100% fictícios** de agências simuladas e foram geradas exclusivamente para fins de capacitação de gestores em sala de aula. **Não insira informações reais de clientes ou agências** em ferramentas públicas de IA.
+          </p>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout -->
+      <div class="dashboard-grid">
+        
+        <!-- Column 1: Downloads & Table Preview -->
+        <div style="display: flex; flex-direction: column; gap: 32px;">
+          
+          <!-- Downloads Card -->
+          <section class="card" id="downloads-section">
+            <h3 class="card-title-sec">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-color);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Download da Base de Dados
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px;">
+              Selecione o formato de sua preferência para baixar os dados simulados das 55 agências:
+            </p>
+            
+            <div class="download-grid">
+              <!-- Excel Download -->
+              <div class="download-box">
+                <div class="download-icon excel-icon">X</div>
+                <div>
+                  <h4>Formato Excel</h4>
+                  <p>dados_bancarios_agencias.xlsx</p>
+                </div>
+                <a href="dados/dados_bancarios_agencias.xlsx" class="btn btn-primary btn-outline" style="width: 100%;" download id="download-xlsx">
+                  Baixar Planilha
+                </a>
+              </div>
+              
+              <!-- CSV Download -->
+              <div class="download-box">
+                <div class="download-icon csv-icon">C</div>
+                <div>
+                  <h4>Formato CSV</h4>
+                  <p>dados_bancarios_agencias.csv</p>
+                </div>
+                <a href="dados/dados_bancarios_agencias.csv" class="btn btn-primary btn-outline" style="width: 100%;" download id="download-csv">
+                  Baixar CSV
+                </a>
+              </div>
+            </div>
+          </section>
+          
+        </div>
+
+        <!-- Column 2: Activity Instructions -->
+        <section class="card" id="instructions-section">
+          <h3 class="card-title-sec">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-color);"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Instruções da Atividade Prática
+          </h3>
+          <div class="alert alert-info" style="margin-bottom: 20px; font-size: 0.85rem; line-height: 1.4;">
+            <strong>Como fazer:</strong> Baixe uma das planilhas ao lado e carregue o arquivo em sua ferramenta de Inteligência Artificial preferida (ex: ChatGPT, Claude ou Gemini). Copie e envie os prompts sugeridos abaixo.
+          </div>
+          
+          <p style="color: var(--text-primary); font-weight: 600; font-size: 0.95rem; margin-bottom: 12px;">
+            Peça para a IA executar as seguintes análises:
+          </p>
+          <ol class="activity-list">
+            <li class="activity-item">Identificar agências com maior risco operacional.</li>
+            <li class="activity-item">Comparar desempenho entre regiões.</li>
+            <li class="activity-item">Encontrar relação entre reclamações e satisfação.</li>
+            <li class="activity-item">Sugerir ações para melhorar os indicadores.</li>
+            <li class="activity-item">Gerar um resumo executivo para a diretoria.</li>
+          </ol>
+
+          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color); text-align: center;">
+            <p style="font-size: 0.8rem; color: var(--text-muted);">
+              Dica: Experimente perguntar também por anomalias e correlações inesperadas nos dados de satisfação dos clientes e tempos médios de atendimento.
+            </p>
+          </div>
+        </section>
+
+        <!-- Preview Table Section -->
+        <section class="card table-preview-card" id="preview-section">
+          <h3 class="card-title-sec">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary-color);"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+            Pré-visualização dos Dados (Amostra de 5 Agências)
+          </h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">
+            Confira a estrutura das colunas e uma amostra das primeiras agências da base fictícia antes de realizar o download:
+          </p>
+          
+          <div class="table-responsive">
+            <table class="preview-table" id="sample-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome Agência</th>
+                  <th>Cidade</th>
+                  <th>Estado</th>
+                  <th>Região</th>
+                  <th>Ref.</th>
+                  <th>Clientes</th>
+                  <th>Atendimentos</th>
+                  <th>Reclamações</th>
+                  <th>Vol. Crédito</th>
+                  <th>Vol. Investimentos</th>
+                  <th>Contas Digitais</th>
+                  <th>Cartões Emitidos</th>
+                  <th>Sat. (%)</th>
+                  <th>Meta Vendas</th>
+                  <th>Realizado</th>
+                  <th>Inadimplência</th>
+                  <th>Tempo Médio</th>
+                  <th>Observação Gerencial</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>0001</td>
+                  <td>Ag. Brasília Centro</td>
+                  <td>Brasília</td>
+                  <td>DF</td>
+                  <td>Centro-Oeste</td>
+                  <td>05/2026</td>
+                  <td class="numeric">28.500</td>
+                  <td class="numeric">8.550</td>
+                  <td class="numeric">45</td>
+                  <td class="numeric">R$ 12.350.000,00</td>
+                  <td class="numeric">R$ 22.400.000,00</td>
+                  <td class="numeric">18.200</td>
+                  <td class="numeric">1.120</td>
+                  <td class="numeric">88,5%</td>
+                  <td class="numeric">R$ 2.500.000,00</td>
+                  <td class="numeric">R$ 2.650.000,00</td>
+                  <td class="numeric">2,45%</td>
+                  <td class="numeric">14,2 min</td>
+                  <td><span class="badge-obs badge-success">Excelente desempenho operacional e satisfação elevada.</span></td>
+                </tr>
+                <tr>
+                  <td>0002</td>
+                  <td>Ag. Paulista Estilo</td>
+                  <td>São Paulo</td>
+                  <td>SP</td>
+                  <td>Sudeste</td>
+                  <td>05/2026</td>
+                  <td class="numeric">42.100</td>
+                  <td class="numeric">14.730</td>
+                  <td class="numeric">185</td>
+                  <td class="numeric">R$ 18.900.000,00</td>
+                  <td class="numeric">R$ 38.600.000,00</td>
+                  <td class="numeric">32.400</td>
+                  <td class="numeric">2.450</td>
+                  <td class="numeric">72,1%</td>
+                  <td class="numeric">R$ 4.200.000,00</td>
+                  <td class="numeric">R$ 3.800.000,00</td>
+                  <td class="numeric">4,85%</td>
+                  <td class="numeric">22,5 min</td>
+                  <td><span class="badge-obs badge-alert">Tempo de atendimento elevado gerou reclamações.</span></td>
+                </tr>
+                <tr>
+                  <td>0003</td>
+                  <td>Ag. Copacabana Centro</td>
+                  <td>Rio de Janeiro</td>
+                  <td>RJ</td>
+                  <td>Sudeste</td>
+                  <td>05/2026</td>
+                  <td class="numeric">18.200</td>
+                  <td class="numeric">5.460</td>
+                  <td class="numeric">92</td>
+                  <td class="numeric">R$ 6.800.000,00</td>
+                  <td class="numeric">R$ 14.200.000,00</td>
+                  <td class="numeric">12.100</td>
+                  <td class="numeric">980</td>
+                  <td class="numeric">78,4%</td>
+                  <td class="numeric">R$ 1.500.000,00</td>
+                  <td class="numeric">R$ 1.200.000,00</td>
+                  <td class="numeric">6,20%</td>
+                  <td class="numeric">18,7 min</td>
+                  <td><span class="badge-obs badge-alert">Inadimplência em alta. Foco em recuperação.</span></td>
+                </tr>
+                <tr>
+                  <td>0004</td>
+                  <td>Ag. Porto Alegre Centro</td>
+                  <td>Porto Alegre</td>
+                  <td>RS</td>
+                  <td>Sul</td>
+                  <td>05/2026</td>
+                  <td class="numeric">22.400</td>
+                  <td class="numeric">6.720</td>
+                  <td class="numeric">32</td>
+                  <td class="numeric">R$ 9.400.000,00</td>
+                  <td class="numeric">R$ 18.100.000,00</td>
+                  <td class="numeric">15.600</td>
+                  <td class="numeric">1.150</td>
+                  <td class="numeric">91,2%</td>
+                  <td class="numeric">R$ 2.000.000,00</td>
+                  <td class="numeric">R$ 2.150.000,00</td>
+                  <td class="numeric">1,85%</td>
+                  <td class="numeric">10,5 min</td>
+                  <td><span class="badge-obs badge-success">Forte controle de inadimplência e satisfação sob controle.</span></td>
+                </tr>
+                <tr>
+                  <td>0005</td>
+                  <td>Ag. Salvador Centro</td>
+                  <td>Salvador</td>
+                  <td>BA</td>
+                  <td>Nordeste</td>
+                  <td>05/2026</td>
+                  <td class="numeric">29.800</td>
+                  <td class="numeric">8.940</td>
+                  <td class="numeric">142</td>
+                  <td class="numeric">R$ 10.200.000,00</td>
+                  <td class="numeric">R$ 19.500.000,00</td>
+                  <td class="numeric">21.300</td>
+                  <td class="numeric">1.480</td>
+                  <td class="numeric">75,6%</td>
+                  <td class="numeric">R$ 2.800.000,00</td>
+                  <td class="numeric">R$ 2.240.000,00</td>
+                  <td class="numeric">5,30%</td>
+                  <td class="numeric">21,3 min</td>
+                  <td><span class="badge-obs badge-neutral">Gargalo no atendimento. Reforço de equipe sob análise.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer-section">
+    <div class="container">
+      <p>&copy; 2026 Banco do Brasil - Programa de Capacitação em Inteligência Artificial.</p>
+      <p class="footer-disclaimer">
+        <strong>Aviso Didático:</strong> Este site e seus arquivos de dados são totalmente fictícios e foram construídos exclusivamente para fins educacionais em sala de aula. Não são coletadas credenciais reais e nenhum dado apresentado possui correspondência com a realidade operacional da instituição.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
